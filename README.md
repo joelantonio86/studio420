@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Studio 420 Hairstyle — Website
 
-## Getting Started
+Site profissional para a barbearia Studio 420 Hairstyle em Curitiba.
 
-First, run the development server:
+## Funcionalidades
+
+- Design dark mode com paleta da marca (preto, amarelo, laranja, branco)
+- Seções: Hero, Sobre, Serviços, Vídeos, Curso, Agendamento (esqueleto), Contato
+- Agendamento via WhatsApp (versão esqueleto — sistema completo em breve)
+
+## Desenvolvimento local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy no GitHub Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O site é exportado como HTML estático (`output: 'export'`). O deploy é automático via GitHub Actions ao fazer push na branch `main` ou `master`.
 
-## Learn More
+### Passos
 
-To learn more about Next.js, take a look at the following resources:
+1. Crie um repositório no GitHub (ex: `studio420`)
+2. Envie o código:
+   ```bash
+   git remote add origin https://github.com/SEU-USUARIO/studio420.git
+   git push -u origin master
+   ```
+3. No GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**
+4. Após o workflow rodar, o site ficará em:
+   `https://SEU-USUARIO.github.io/studio420/`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Build local (simulando GitHub Pages)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+set NEXT_PUBLIC_BASE_PATH=/studio420
+npm run build
+```
 
-## Deploy on Vercel
+A pasta `out/` conterá os arquivos estáticos.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Personalização
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Serviços e preços**: `src/lib/constants.ts`
+- **Horários**: `BUSINESS_HOURS` em `constants.ts`
+- **Vídeos**: substitua `youtubeId` em `HAIRCUT_VIDEOS`
+- **Logo**: `public/logo.png`
+
+## Próximas etapas
+
+- [ ] Definir fluxo de agendamento com o cliente
+- [ ] Integração Google Calendar
+- [ ] Vídeos reais do YouTube/Instagram
+- [ ] Domínio personalizado (ex: studio420hairstyle.com.br)
